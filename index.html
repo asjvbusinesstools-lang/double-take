@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double Take prototype</title>
+<meta name="description" content="A clickable prototype of Double Take, a two-player fact-checking game for students. You walk through a round: meet your duo partner, judge a viral post alone, chat with AI translation, ask an AI coach for clues, agree on a verdict and see the reveal. Shown inside a phone frame on a deep navy page with coral and teal accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e1230;--panel:#161b42;--ink:#f3f4fb;--mute:#aab0d0;--coral:#ff6a5a;--teal:#2fd0bf;--purple:#b04a95;--card:#fff;--cink:#1c1c2b;--cmute:#6a6a78;--line:#e7e7ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:32px 20px 48px;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:48px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:28px}.side{order:2}}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.brand svg{flex:none}
+.brand b{font-size:22px}
+h1{font-size:44px;line-height:1.05;margin:0 0 14px;font-weight:700}
+@media(max-width:600px){h1{font-size:34px}}
+.lead{color:var(--mute);max-width:60ch;margin:0 0 26px}
+.steps{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:8px}
+.steps li{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--panel);color:var(--mute);transition:background .2s}
+.steps li span{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#262c5c;color:var(--ink)}
+.steps li.on{background:#232a63;color:var(--ink)}
+.steps li.on span{background:var(--coral)}
+.steps li.done span{background:var(--teal);color:#0e1230}
+.steps li b{color:var(--ink);font-weight:600}
+.note{font-size:13px;color:var(--mute);border-top:1px solid #2a3068;padding-top:14px}
+</style>
+<main class="wrap">
+<section class="side">
+  <div class="brand">
+    <svg width="54" height="40" viewBox="0 0 54 40" aria-hidden="true"><circle cx="19" cy="20" r="15" fill="none" stroke="#ff6a5a" stroke-width="4"/><circle cx="35" cy="20" r="15" fill="none" stroke="#2fd0bf" stroke-width="4"/><path d="M22.5 20.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <b>Double Take</b>
+  </div>
+  <h1>It takes two to see the truth</h1>
+  <p class="lead">Play one round as Ola from Kraków. Your duo partner Lukas is in Hamburg. You judge a viral post alone, talk it through in a chat that translates live, ask the AI coach for clues, and agree on one verdict together.</p>
+  <ol class="steps" id="steps">
+    <li data-s="match"><span>1</span><div><b>Match</b> with a student you'd never normally meet</div></li>
+    <li data-s="post"><span>2</span><div><b>Judge alone</b>: give a private verdict first</div></li>
+    <li data-s="chat"><span>3</span><div><b>Talk</b> in a chat the AI translates live</div></li>
+    <li data-s="coach"><span>4</span><div><b>Investigate</b> with clues, never answers</div></li>
+    <li data-s="reveal"><span>5</span><div><b>Agree & reveal</b> how you could have known</div></li>
+  </ol>
+  <p class="note">Prototype for the Sopra Steria International Student Challenge 2026–27 by Joeresh Julius, Takoua Bachir Cherif and Ihcen Bachir Cherif. The post, Lukas's replies and the AI coach's clues are fictional and scripted for this demo.</p>
+</section>
+
+<style>
+.phone{width:100%;max-width:390px;margin:0 auto;background:#05071a;border-radius:44px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.screen{background:#f6f6fa;color:var(--cink);border-radius:32px;min-height:720px;display:flex;flex-direction:column;overflow:hidden}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 10px;font-size:13px;color:var(--cmute)}
+.bar b{color:var(--cink);font-size:15px}
+.pts{background:#efe3ee;color:var(--purple);font-weight:700;border-radius:99px;padding:4px 12px}
+.view{flex:1;padding:6px 18px 18px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 1px 3px rgba(20,20,50,.08)}
+.btn{width:100%;min-height:48px;border-radius:99px;font-weight:600;color:#fff;background:var(--purple);padding:10px 16px}
+.btn.alt{background:#fff;color:var(--cink);border:2px solid var(--line)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.choice{min-height:48px;border-radius:14px;font-weight:600;background:#fff;border:2px solid var(--line);color:var(--cink)}
+.choice.sel{border-color:var(--purple);background:#f7ebf4;color:var(--purple)}
+.h{font-weight:700;font-size:18px;margin:4px 0 0}
+.sm{font-size:13px;color:var(--cmute);margin:0}
+.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:26px;flex:none}
+.duo{display:flex;align-items:center;justify-content:center;gap:0;margin:10px 0 4px}
+.duo .av+.av{margin-left:-12px;border:4px solid #f6f6fa}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}
+.who p{margin:0;font-size:14px}
+.post{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(20,20,50,.08)}
+.post .meta{padding:10px 14px 12px}
+.post .acct{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600}
+.post .acct small{font-weight:400;color:var(--cmute)}
+.post p{margin:6px 0 4px;font-size:14px}
+.msgs{display:flex;flex-direction:column;gap:8px;max-height:270px;overflow-y:auto;padding-right:2px}
+.m{max-width:86%;border-radius:16px;padding:8px 12px;font-size:14px}
+.m.me{align-self:flex-end;background:#ffe3df}
+.m.them{align-self:flex-start;background:#dcf6f2}
+.m.coach{align-self:stretch;max-width:100%;background:var(--purple);color:#fff}
+.m small{display:block;font-size:11px;opacity:.75;margin-top:2px}
+.m button{background:none;color:inherit;text-decoration:underline;font-size:11px;padding:0;opacity:.8}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;border-radius:99px;padding:6px 12px;font-size:13px;background:#fff;border:2px solid var(--line);color:var(--cink)}
+.chip.clue{border-color:#e7cde0;color:var(--purple);font-weight:600}
+.chip[disabled]{opacity:.45}
+.big{font-size:40px;font-weight:700;line-height:1;margin:0}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.res .card{text-align:center}
+.tag{display:inline-block;background:#ffe3df;color:#c2352a;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+ul.k{margin:6px 0 0;padding-left:18px;font-size:14px}
+.bars{display:grid;gap:8px;margin-top:6px}
+.status{display:flex;justify-content:space-between;align-items:center;padding:12px 26px 0;font-size:14px;font-weight:600;color:var(--cink)}
+.status span{display:flex;gap:5px;align-items:center}
+.bar .t{display:flex;align-items:center;gap:8px}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:#fff;padding:8px 6px 14px}
+.nav div{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--cmute)}
+.nav div.on{color:var(--purple);font-weight:600}
+.acts{display:flex;gap:16px;padding:8px 14px 4px;color:var(--cmute);font-size:13px;align-items:center}
+.acts span{display:flex;gap:5px;align-items:center}
+.pav{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#ff9a3c,#ff4f5e);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;flex:none}
+.vs{display:flex;align-items:center;gap:8px;justify-content:center}
+.mini{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px}
+.confetti{position:relative;height:0}
+.confetti i{position:absolute;top:-6px;width:8px;height:12px;border-radius:2px;animation:fall 1.4s ease-out forwards;opacity:0}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(160px) rotate(540deg);opacity:0}}
+.ask{display:flex;gap:6px}.ask input{flex:1;min-height:44px;border-radius:99px;border:2px solid var(--line);padding:8px 14px;font:16px Poppins,sans-serif;background:#fff;color:var(--cink)}
+.ask button{min-height:44px;border-radius:99px;padding:0 14px;font-weight:600;background:var(--purple);color:#fff}
+.ask button[disabled]{opacity:.5}
+.live{white-space:nowrap;font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px;background:#dcf6f2;color:#127a6f}.live.off{background:#ececf2;color:var(--cmute)}
+.bars div{font-size:12px;color:var(--cmute)}
+.bars i{display:block;height:12px;border-radius:6px;margin-top:3px}
+</style>
+<section aria-label="Double Take app prototype">
+  <div class="phone"><div class="screen">
+    <div class="status"><span>9:41</span><span><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#1c1c2b"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#1c1c2b"/><rect x="10" y="2" width="3" height="10" rx="1" fill="#1c1c2b"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#1c1c2b"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5l2.2-2.6a3 3 0 00-4.4 0zM3.3 6.5a6.6 6.6 0 019.4 0l1.4-1.6a8.8 8.8 0 00-12.2 0zM.4 3.3a11 11 0 0115.2 0L17 1.7a13 13 0 00-18 0z" fill="#1c1c2b"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#1c1c2b" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#1c1c2b"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="#1c1c2b" opacity=".5"/></svg></span></div>
+    <div class="bar"><span class="t"><svg width="30" height="22" viewBox="0 0 54 40" aria-hidden="true"><circle cx="19" cy="20" r="15" fill="none" stroke="#ff6a5a" stroke-width="5"/><circle cx="35" cy="20" r="15" fill="none" stroke="#2fd0bf" stroke-width="5"/><path d="M22.5 20.5l3 3 6-6.5" fill="none" stroke="#1c1c2b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b id="title">Your duo this week</b></span><span class="pts" id="pts">340 pts</span></div>
+    <div class="view" id="view"></div>
+    <nav class="nav" aria-label="App sections">
+      <div class="on"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Play</div>
+      <div><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="9" cy="9" r="4" fill="currentColor"/><circle cx="17" cy="10" r="3" fill="currentColor" opacity=".7"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6z" fill="currentColor"/></svg>Duo</div>
+      <div><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9" rx="1" fill="currentColor"/><rect x="10" y="7" width="4" height="14" rx="1" fill="currentColor"/><rect x="17" y="3" width="4" height="18" rx="1" fill="currentColor"/></svg>Progress</div>
+      <div><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7z" fill="currentColor"/></svg>Me</div>
+    </nav>
+  </div></div>
+</section>
+</main>
+
+<script>
+{
+const view=document.getElementById('view'),titleEl=document.getElementById('title'),ptsEl=document.getElementById('pts');
+const S={step:'match',solo:null,joint:null,clues:[],msgs:[],pts:340,orig:{},busy:false};
+let AI=null;
+(async()=>{try{if(window.claude&&claude.use){AI=await claude.use('sample');if(S.step==='chat'||S.step==='coach')render()}}catch(e){AI=null}})();
+const FACTS='The post (fictional, for a training game): photo of a flooded city square, captioned "KRAKÓW MAIN SQUARE UNDERWATER RIGHT NOW!! Share before they delete it!!", posted 2 hours ago by @breaking_now_24, 2.1M views. Hidden facts the students must discover themselves: a reverse image search shows the photo was first online in 2021; the account was created 6 days ago and posts only alarming content; the caption uses urgency to push sharing. Correct verdict: false context (real photo, wrong time and place).';
+async function ask(prompt){const r=await AI(prompt,{modelTier:'quick',cache:false});return (r&&r.text||'').trim()}
+const fallback=['Good question. Try looking for the earliest copy of the photo online: when did it first appear?','Check who posted it: how old is the account and what else does it post?','Notice how the post makes you feel. Does it push you to share before thinking?'];
+let fb=0;
+const post=`<div class="post">
+ <div class="meta" style="padding-bottom:8px"><div class="acct"><span class="pav">B24</span><span>breaking_now_24<br><small>2 h · Kraków, Poland</small></span></div></div>
+ <svg viewBox="0 0 340 210" width="100%" role="img" aria-label="Photo of a flooded old-town square under a stormy sky">
+  <defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6b78"/><stop offset=".6" stop-color="#9aa6b0"/><stop offset="1" stop-color="#c3c9cc"/></linearGradient>
+   <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d7360"/><stop offset="1" stop-color="#4a4334"/></linearGradient>
+   <linearGradient id="bld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9b48d"/><stop offset="1" stop-color="#9c8763"/></linearGradient>
+   <linearGradient id="brick" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4b3a"/><stop offset="1" stop-color="#5e3127"/></linearGradient>
+   <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .18 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+   <linearGradient id="refl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="340" height="210" fill="url(#sky)"/>
+  <ellipse cx="80" cy="30" rx="120" ry="26" fill="#4f5b66" opacity=".5"/><ellipse cx="270" cy="22" rx="110" ry="22" fill="#56626d" opacity=".45"/>
+  <g id="town">
+   <path d="M232 118V44l6-14 6 14v-6l5-10 5 10v80z" fill="url(#brick)"/>
+   <path d="M262 118V52l5-11 5 11v66z" fill="url(#brick)"/>
+   <rect x="225" y="70" width="56" height="48" fill="url(#brick)"/>
+   <rect x="20" y="84" width="190" height="34" fill="url(#bld)"/>
+   <path d="M20 84h190l-6-8H26z" fill="#b8a27b"/>
+   <g>${Array.from({length:12},(_,i)=>`<path d="M${24+i*15.5} 84l2-6 2 6 2-6 2 6 2-6 2 6" stroke="#d8ccb0" stroke-width="1" fill="none"/>`).join('')}</g>
+   <g fill="#5b4a33">${Array.from({length:11},(_,i)=>`<path d="M${30+i*16.5} 118v-14a6 6 0 0112 0v14z"/>`).join('')}</g>
+   <rect x="290" y="78" width="50" height="40" fill="#a8977a"/><g fill="#6e604b">${Array.from({length:3},(_,i)=>`<rect x="${296+i*14}" y="88" width="7" height="10"/>`).join('')}</g>
+   <rect x="0" y="92" width="20" height="26" fill="#a8977a"/>
+  </g>
+  <rect y="118" width="340" height="92" fill="url(#wat)"/>
+  <g transform="translate(0 236) scale(1 -1)" opacity=".28"><use href="#town"/></g>
+  <rect y="118" width="340" height="40" fill="url(#refl)" opacity=".25"/>
+  <g stroke="#d9d2c0" stroke-width="1.2" opacity=".35" fill="none">${Array.from({length:9},(_,i)=>`<path d="M${(i*41)%320} ${130+i*8} q12 -3 24 0 t24 0"/>`).join('')}</g>
+  <g fill="#2c2a26"><rect x="150" y="92" width="3" height="38"/><circle cx="151.5" cy="90" r="4"/>
+   <path d="M60 132c0-6 3-10 6-10s6 4 6 10z"/><circle cx="66" cy="118" r="3.5"/><path d="M57 116a9 6 0 0118 0z" fill="#a33a3a"/>
+   <path d="M190 134c0-6 3-10 5-10s5 4 5 10z"/><circle cx="195" cy="121" r="3"/></g>
+  <g stroke="#e9eef2" stroke-width=".8" opacity=".35">${Array.from({length:40},(_,i)=>`<path d="M${(i*37)%340} ${(i*53)%200} l-4 12"/>`).join('')}</g>
+  <rect width="340" height="210" filter="url(#grain)"/>
+ </svg>
+ <div class="acts"><span><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 21l-1.5-1.3C5 15 2 12.2 2 8.6 2 5.7 4.3 3.5 7.1 3.5c1.7 0 3.4.8 4.9 2.3 1.5-1.5 3.2-2.3 4.9-2.3 2.8 0 5.1 2.2 5.1 5.1 0 3.6-3 6.4-8.5 11.1z" fill="#ff4f5e"/></svg>312k</span><span><svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2"/></svg>21k</span><span><svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>48k</span><span style="margin-left:auto">2.1M views</span></div>
+ <div class="meta" style="padding-top:2px"><p><b>breaking_now_24</b> KRAKÓW MAIN SQUARE UNDERWATER RIGHT NOW!! Share before they delete it!!</p></div></div>`;
+const clues=[
+ {k:'date',l:'When was the photo first online?',t:'Try a reverse image search. The earliest copy of this photo appears online in 2021, not today.'},
+ {k:'src',l:'Who posted it first?',t:'Look at the account: created 6 days ago, no profile details, and it only posts alarming "breaking" content.'},
+ {k:'emo',l:'What emotion does it use?',t:'"Share before they delete it" creates urgency. Posts that push you to share fast deserve a second look.'}];
+const steps=['match','post','chat','coach','reveal'];
+function mark(){
+ const i=steps.indexOf(S.step==='agree'?'reveal':S.step);
+ document.querySelectorAll('#steps li').forEach((li,n)=>{li.className=n<i?'done':n===i?'on':''});
+ ptsEl.textContent=S.pts+' pts';
+}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function msgHTML(){return S.msgs.map((m,i)=>m.who==='coach'
+ ?`<div class="m coach"><b>AI coach</b>${m.live?' <span class="live">live AI</span>':''}<br>${esc(m.t)}</div>`
+ :`<div class="m ${m.who}">${esc(S.orig[i]&&m.o?m.o:m.t)}${m.de?`<small>Lukas sees (German): ${esc(m.de)}</small>`:''}${m.o?`<small>${S.orig[i]?'Original (German) · ':'Translated from German · '}<button data-o="${i}">${S.orig[i]?'show translation':'show original'}</button></small>`:''}</div>`).join('')}
+function render(){
+ mark();
+ if(S.step==='match'){titleEl.textContent='Your duo this week';
+  view.innerHTML=`<div class="card" style="text-align:center">
+   <div class="duo"><div class="av" style="background:var(--coral)">O</div><div class="av" style="background:var(--teal)">L</div></div>
+   <p class="h">Ola & Lukas</p><p class="sm">Matched by your teachers · class codes PL-7B and DE-9A</p>
+   <div class="who" style="margin-top:12px"><p><b>Ola</b><br><span class="sm">Kraków · Polish</span></p><p><b>Lukas</b><br><span class="sm">Hamburg · German</span></p></div></div>
+   <div class="card"><p class="sm">Duo streak</p><p class="h">5 weeks · accuracy 74%</p></div>
+   <div class="card"><p class="sm">Safe by design</p><p style="margin:4px 0 0;font-size:14px">Chat stays in the app and is moderated. No private messages, photos or personal details.</p></div>
+   <div style="flex:1"></div><button class="btn" id="go">Start this week's round</button>`;
+  view.querySelector('#go').onclick=()=>{S.step='post';render()};
+ }
+ else if(S.step==='post'){titleEl.textContent='Judge alone first';
+  view.innerHTML=post+`<p class="h" style="font-size:16px">Your private verdict</p><p class="sm">Lukas can't see it until you both decide.</p>
+   <div class="row">${['True','False','Not sure'].map(v=>`<button class="choice${S.solo===v?' sel':''}" data-v="${v}">${v}</button>`).join('')}</div>
+   <div style="flex:1"></div><button class="btn" id="go" ${S.solo?'':'disabled'}>Lock in and talk to Lukas</button>`;
+  view.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{S.solo=b.dataset.v;render()});
+  view.querySelector('#go').onclick=()=>{S.step='chat';S.msgs=[{who:'them',t:"I'm not sure. The shadows look strange and there's no date anywhere.",o:'Ich bin nicht sicher. Die Schatten sehen komisch aus und nirgends steht ein Datum.'}];render()};
+ }
+ else if(S.step==='chat'||S.step==='coach'){titleEl.textContent='Duo chat';
+  const replies=["It looks real to me…","Let's check the date","Who posted it first?"];
+  view.innerHTML=`<div class="msgs" id="msgs">${msgHTML()}</div>
+   <p class="sm">Write to Lukas (translated into German) </p>
+   <form class="ask" id="say"><input id="sayIn" placeholder="Type a message…" aria-label="Message to Lukas" ${S.busy?'disabled':''}><button ${S.busy?'disabled':''}>Send</button></form>
+   <div class="chips">${replies.map(r=>`<button class="chip" data-r="${r}">${r}</button>`).join('')}</div>
+   <p class="sm">Ask the AI coach anything · it gives clues, never the answer · 10 points</p>
+   <form class="ask" id="coachF"><input id="coachIn" placeholder="e.g. How can we check this photo?" aria-label="Question for the AI coach" ${S.busy?'disabled':''}><button ${S.busy?'disabled':''}>Ask</button></form>
+   <div class="chips">${clues.map(c=>`<button class="chip clue" data-c="${c.k}" ${S.clues.includes(c.k)?'disabled':''}>${c.l}</button>`).join('')}</div>
+   <div style="flex:1"></div><button class="btn" id="go" ${S.msgs.length>2?'':'disabled'}>Agree on a verdict</button>`;
+  const box=view.querySelector('#msgs');box.scrollTop=box.scrollHeight;
+  view.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const i=+b.dataset.o;S.orig[i]=!S.orig[i];render()});
+  view.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
+   S.msgs.push({who:'me',t:b.dataset.r});
+   const ans={"It looks real to me…":["The water looks real, yes. But is it from today?","Das Wasser sieht echt aus, ja. Aber ist das von heute?"],"Let's check the date":["Good idea. Let's ask the coach.","Gute Idee. Fragen wir den Coach."],"Who posted it first?":["The account is new… suspicious?","Der Account ist neu… verdächtig?"]}[b.dataset.r];
+   S.msgs.push({who:'them',t:ans[0],o:ans[1]});render()});
+  view.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{
+   const c=clues.find(x=>x.k===b.dataset.c);S.clues.push(c.k);S.pts-=10;S.step='coach';
+   S.msgs.push({who:'coach',t:c.t});render()});
+  view.querySelector('#say').onsubmit=async e=>{e.preventDefault();const t=view.querySelector('#sayIn').value.trim();if(!t||S.busy)return;
+   const m={who:'me',t};S.msgs.push(m);S.busy=true;render();
+   if(AI){try{m.de=await ask('Translate this chat message from a teenager into natural, informal German. Reply with the translation only.\n\n'+t)}catch(err){m.de=''}}
+   S.msgs.push({who:'them',t:'Good point. Should we ask the coach for a clue?',o:'Guter Punkt. Sollen wir den Coach nach einem Hinweis fragen?'});S.busy=false;render()};
+  view.querySelector('#coachF').onsubmit=async e=>{e.preventDefault();const q=view.querySelector('#coachIn').value.trim();if(!q||S.busy)return;
+   S.msgs.push({who:'me',t:'To coach: '+q});S.busy=true;S.pts-=10;S.step='coach';render();
+   let t='',live=false;
+   if(AI){try{t=await ask('You are the AI coach in Double Take, a fact-checking game for students aged 14-19. Two students are judging a viral post together. '+FACTS+'\nRules: never say whether the post is true or false and never reveal the hidden facts directly. Give ONE short clue (max 2 sentences, simple English) that teaches a verification technique they can use themselves, such as reverse image search, checking the account, the date, other sources or emotional manipulation. If the question is off-topic or unsafe, kindly steer back to the post.\n\nStudent question: '+q);live=!!t}catch(err){t=''}}
+   if(!t){t=fallback[fb++%fallback.length]}
+   S.msgs.push({who:'coach',t,live});S.busy=false;render()};
+  view.querySelector('#go').onclick=()=>{S.step='agree';render()};
+ }
+ else if(S.step==='agree'){titleEl.textContent='Agree together';
+  view.innerHTML=`<div class="card"><p class="sm">Lukas suggests</p><p class="h">False</p><p class="sm">"Old photo, new story, I think."</p></div>
+   <div class="card"><p class="sm">Your private verdict was</p><p class="h">${S.solo}</p></div>
+   <p class="h" style="font-size:16px">Your joint verdict</p>
+   <div class="row">${['True','False','Not sure'].map(v=>`<button class="choice${S.joint===v?' sel':''}" data-v="${v}">${v}</button>`).join('')}</div>
+   ${S.joint&&S.joint!=='False'?`<p class="sm">You and Lukas disagree. Talk it through, or keep your verdict and see who was right.</p>`:''}
+   <div style="flex:1"></div><button class="btn" id="go" ${S.joint?'':'disabled'}>Submit and reveal</button>`;
+  view.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{S.joint=b.dataset.v;render()});
+  view.querySelector('#go').onclick=()=>{if(S.joint==='False')S.pts+=100;S.step='reveal';render()};
+ }
+ else if(S.step==='reveal'){titleEl.textContent='The reveal';
+  const ok=S.joint==='False';
+  view.innerHTML=`<div class="card"><span class="tag">False context</span><p class="h">Real photo, wrong time and place</p>
+   <p style="margin:6px 0 0;font-size:14px">An older flood photo was reused as "breaking news" to get shares.</p></div>
+   ${ok?`<div class="confetti">${Array.from({length:18},(_,i)=>`<i style="left:${5+i*5}%;background:${['#ff6a5a','#2fd0bf','#b04a95','#ffc145'][i%4]};animation-delay:${(i%6)*.07}s"></i>`).join('')}</div>`:''}
+   <div class="card vs"><div class="mini" style="background:var(--coral)">O</div><b style="font-size:14px">You & Lukas</b><div class="mini" style="background:var(--teal)">L</div><span class="sm" style="margin-left:auto">Streak: ${ok?6:5} weeks</span></div>
+   <div class="res"><div class="card"><p class="sm">Alone</p><p class="big" style="color:${S.solo==='False'?'var(--teal)':'var(--coral)'}">${S.solo==='False'?'✓':'✗'}</p><p class="sm">${S.solo}</p></div>
+   <div class="card"><p class="sm">Together</p><p class="big" style="color:${ok?'var(--teal)':'var(--coral)'}">${ok?'✓':'✗'}</p><p class="sm">${S.joint}${ok?' · +100 pts':''}</p></div></div>
+   <div class="card"><p class="h" style="font-size:16px">How you could have known</p><ul class="k"><li>Reverse image search: first online in 2021</li><li>New account that only posts alarm content</li><li>"Share before they delete it" pushes you to act fast</li></ul></div>
+   <div class="card"><p class="sm">Teacher view · class 7B this term (sample data)</p><div class="bars">
+    <div>Accuracy alone · 58%<i style="width:58%;background:var(--coral)"></i></div>
+    <div>Accuracy as duos · 81%<i style="width:81%;background:var(--teal)"></i></div></div></div>
+   <button class="btn alt" id="again">Play the round again</button>`;
+  view.querySelector('#again').onclick=()=>{Object.assign(S,{step:'match',solo:null,joint:null,clues:[],msgs:[],pts:340,orig:{}});render()};
+ }
+}
+render();
+}
+</script>
+</body>
+</html>
